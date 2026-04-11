@@ -66,7 +66,7 @@ namespace RemoteMouse.Services
                     string message = Encoding.UTF8.GetString(data);
                     string senderIp = sender.Address.ToString();
 
-                    if (message.StartsWith("REMOTEMOUSE:"))
+                    if (message.StartsWith("REMOTEMOUSE_SERVER:"))
                     {
                         string pcName = message.Split(':')[1];
                         var server = new ServerInfo(senderIp, pcName);
@@ -74,7 +74,7 @@ namespace RemoteMouse.Services
                         MainThread.BeginInvokeOnMainThread(() =>
                             ServerDiscovered?.Invoke(server));
                     }
-                    else if (message == "REMOTEMOUSE_GOODBYE")
+                    else if (message == "REMOTEMOUSE_SERVER_GOODBYE")
                     {
                         MainThread.BeginInvokeOnMainThread(() =>
                             ServerLost?.Invoke(senderIp));

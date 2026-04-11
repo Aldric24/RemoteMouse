@@ -57,7 +57,7 @@ namespace RemoteMouse.Views
             if (connected)
             {
                 await Navigation.PushAsync(new TouchpadPage(_tcp));
-                Navigation.RemovePage(this);
+                //Navigation.RemovePage(this);
             }
             else
             {
@@ -107,6 +107,11 @@ namespace RemoteMouse.Views
                 StatusLabel.Text = "Scanning for servers...";
                 Spinner.IsRunning = true;
             }
+        }
+        protected override bool OnBackButtonPressed()
+        {
+            // Do nothing — don't let Android exit the app from discovery page
+            return true;
         }
     }
 }
