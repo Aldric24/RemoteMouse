@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RemoteMouse.Views.TouchpadPage"
+             Title="RemoteMouse"
+             BackgroundColor="#1a1a2e"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid>
+
+        <!-- Main touchpad layout -->
+        <Grid RowDefinitions="*, Auto">
+
+            <Grid
+                Grid.Row="0"
+                x:Name="TouchpadArea"
+                BackgroundColor="#16213e">
+                <Label
+                    Text="Slide to move · Tap to click · Two fingers to scroll"
+                    FontSize="13"
+                    TextColor="#3a3a5c"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"/>
+                <!--<Label
+                    x:Name="DebugLabel"
+                    Text="Touch debug"
+                    FontSize="12"
+                    TextColor="Yellow"
+                    VerticalOptions="Start"
+                    HorizontalOptions="Start"
+                    Margin="10"/>-->       
+            </Grid>
+
+            <Grid
+                Grid.Row="1"
+                ColumnDefinitions="*, *"
+                BackgroundColor="#0f3460"
+                HeightRequest="72">
+
+                <Button
+                    Grid.Column="0"
+                    Text="Left Click"
+                    BackgroundColor="Transparent"
+                    TextColor="White"
+                    FontSize="16"
+                    Clicked="OnLeftClickTapped"/>
+
+                <BoxView
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    HorizontalOptions="Center"
+                    WidthRequest="1"
+                    BackgroundColor="#1a1a2e"/>
+
+                <Button
+                    Grid.Column="1"
+                    Text="Right Click"
+                    BackgroundColor="Transparent"
+                    TextColor="White"
+                    FontSize="16"
+                    Clicked="OnRightClickTapped"/>
+
+            </Grid>
+
+        </Grid>
+
+        <!-- Reconnecting overlay — sits on top, hidden by default -->
+        <Grid
+            x:Name="ReconnectOverlay"
+            IsVisible="False"
+            BackgroundColor="#CC1a1a2e">
+
+            <VerticalStackLayout
+                VerticalOptions="Center"
+                HorizontalOptions="Center"
+                Spacing="24"
+                Padding="32,0">
+
+                <Label
+                    x:Name="ReconnectStatusLabel"
+                    Text="Connection lost..."
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    TextColor="White"
+                    HorizontalTextAlignment="Center"/>
+
+                <ActivityIndicator
+                    x:Name="ReconnectSpinner"
+                    IsRunning="True"
+                    IsVisible="True"
+                    Color="White"
+                    HeightRequest="48"
+                    WidthRequest="48"/>
+
+                <VerticalStackLayout
+                    x:Name="ReconnectButtons"
+                    IsVisible="False"
+                    Spacing="12">
+
+                    <Button
+                        x:Name="TryAgainButton"
+                        Text="Try Again"
+                        BackgroundColor="#4f46e5"
+                        TextColor="White"
+                        CornerRadius="12"
+                        Padding="32,12"
+                        Clicked="OnTryAgainClicked"/>
+
+                    <Button
+                        Text="Find New Server"
+                        BackgroundColor="#16213e"
+                        TextColor="White"
+                        CornerRadius="12"
+                        Padding="32,12"
+                        Clicked="OnFindNewServerClicked"/>
+
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

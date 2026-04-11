@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:RemoteMouse.Models"
+             x:Class="RemoteMouse.Views.DiscoveryPage" 
+             BackgroundColor="#1a1a2e">
+
+    <Grid RowDefinitions="Auto, *, Auto" Padding="0">
+
+       
+        <!-- ROW 0: Title -->
+        <VerticalStackLayout Grid.Row="0" Padding="24,48,24,16" Spacing="4">
+            <Label
+                Text="RemoteMouse"
+                FontSize="32"
+                FontAttributes="Bold"
+                TextColor="White"
+                HorizontalTextAlignment="Center"/>
+            <Label
+            Text="Select a device to connect to"
+            FontSize="14"
+            TextColor="#a0a0b0"
+            HorizontalTextAlignment="Center"/>
+        </VerticalStackLayout>
+
+        <!-- ROW 1: Server list / empty state -->
+        <Grid Grid.Row="1">
+
+            <!-- Empty state — shown while scanning -->
+            <VerticalStackLayout
+            x:Name="EmptyState"
+            VerticalOptions="Center"
+            HorizontalOptions="Center"
+            Spacing="16">
+                <ActivityIndicator
+                x:Name="Spinner"
+                IsRunning="True"
+                Color="White"
+                HeightRequest="48"
+                WidthRequest="48"/>
+                <Label
+                x:Name="StatusLabel"
+                Text="Scanning for servers..."
+                FontSize="16"
+                TextColor="#a0a0b0"
+                HorizontalTextAlignment="Center"/>
+            </VerticalStackLayout>
+
+            <!-- Server list — shown when servers are found -->
+            <CollectionView
+                x:Name="ServerList"
+                IsVisible="False"
+                SelectionMode="Single"
+                SelectionChanged="OnServerSelected">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:ServerInfo">
+                        <Grid Padding="16,12" ColumnDefinitions="*, Auto">
+
+                            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                <Label
+                            Text="{Binding PCName}"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="White"/>
+                                <Label
+                            Text="{Binding IpAddress}"
+                            FontSize="13"
+                            TextColor="#a0a0b0"/>
+                            </VerticalStackLayout>
+
+                            <Label
+                        Grid.Column="1"
+                        Text="›"
+                        FontSize="28"
+                        TextColor="#4f46e5"
+                        VerticalTextAlignment="Center"/>
+
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+
+        </Grid>
+
+        <!-- ROW 2: Manual IP entry -->
+        <VerticalStackLayout
+            Grid.Row="2"
+            Padding="24,16"
+            Spacing="12"
+            BackgroundColor="#2a2a4a">
+
+            <Label
+            Text="Or connect manually"
+            FontSize="13"
+            TextColor="#a0a0b0"
+            HorizontalTextAlignment="Center"/>
+
+            <Grid ColumnDefinitions="*, Auto" ColumnSpacing="8">
+
+                <Entry
+                x:Name="IpEntry"
+                Grid.Column="0"
+                Placeholder="192.168.1.x"
+                PlaceholderColor="#3a3a5c"
+                TextColor="White"
+                BackgroundColor="#16213e"
+                Keyboard="Text"
+                
+                    
+                   />
+
+                <Button
+                Grid.Column="1"
+                Text="Connect"
+                BackgroundColor="#4f46e5"
+                TextColor="White"
+                CornerRadius="8"
+                Padding="16,0"
+                Clicked="OnManualConnectClicked"/>
+
+            </Grid>
+
+        </VerticalStackLayout>
+
+    </Grid>
+
+</ContentPage>

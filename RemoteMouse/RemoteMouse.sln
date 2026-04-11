@@ -1,0 +1,56 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.4.11620.152
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RemoteMouse_Client", "RemoteMouse_Client.csproj", "{6BB3CBF1-3361-4643-AE67-8D9A6DFCC66A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RemoteMouse_Server", "..\RemoteMouse_Server\RemoteMouse_Server\RemoteMouse_Server.csproj", "{1A818995-D86D-4F40-B3B3-88662D684A42}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|ARM32 = Debug|ARM32
+		Debug|ARM64 = Debug|ARM64
+		Release|Any CPU = Release|Any CPU
+		Release|ARM32 = Release|ARM32
+		Release|ARM64 = Release|ARM64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6BB3CBF1-3361-4643-AE67-8D9A6DFCC66A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6BB3CBF1-3361-4643-AE67-8D9A6DFCC66A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6BB3CBF1-3361-4643-AE67-8D9A6DFCC66A}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{6BB3CBF1-3361-4643-AE67-8D9A6DFCC66A}.Debug|ARM32.ActiveCfg = Debug|Any CPU
+		{6BB3CBF1-3361-4643-AE67-8D9A6DFCC66A}.Debug|ARM32.Build.0 = Debug|Any CPU
+		{6BB3CBF1-3361-4643-AE67-8D9A6DFCC66A}.Debug|ARM32.Deploy.0 = Debug|Any CPU
+		{6BB3CBF1-3361-4643-AE67-8D9A6DFCC66A}.Debug|ARM64.ActiveCfg = Debug|ARM64
+		{6BB3CBF1-3361-4643-AE67-8D9A6DFCC66A}.Debug|ARM64.Build.0 = Debug|ARM64
+		{6BB3CBF1-3361-4643-AE67-8D9A6DFCC66A}.Debug|ARM64.Deploy.0 = Debug|ARM64
+		{6BB3CBF1-3361-4643-AE67-8D9A6DFCC66A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6BB3CBF1-3361-4643-AE67-8D9A6DFCC66A}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{6BB3CBF1-3361-4643-AE67-8D9A6DFCC66A}.Release|ARM32.ActiveCfg = Release|ARM32
+		{6BB3CBF1-3361-4643-AE67-8D9A6DFCC66A}.Release|ARM32.Build.0 = Release|ARM32
+		{6BB3CBF1-3361-4643-AE67-8D9A6DFCC66A}.Release|ARM32.Deploy.0 = Release|ARM32
+		{6BB3CBF1-3361-4643-AE67-8D9A6DFCC66A}.Release|ARM64.ActiveCfg = Release|ARM64
+		{6BB3CBF1-3361-4643-AE67-8D9A6DFCC66A}.Release|ARM64.Build.0 = Release|ARM64
+		{6BB3CBF1-3361-4643-AE67-8D9A6DFCC66A}.Release|ARM64.Deploy.0 = Release|ARM64
+		{1A818995-D86D-4F40-B3B3-88662D684A42}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1A818995-D86D-4F40-B3B3-88662D684A42}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1A818995-D86D-4F40-B3B3-88662D684A42}.Debug|ARM32.ActiveCfg = Debug|Any CPU
+		{1A818995-D86D-4F40-B3B3-88662D684A42}.Debug|ARM32.Build.0 = Debug|Any CPU
+		{1A818995-D86D-4F40-B3B3-88662D684A42}.Debug|ARM64.ActiveCfg = Debug|Any CPU
+		{1A818995-D86D-4F40-B3B3-88662D684A42}.Debug|ARM64.Build.0 = Debug|Any CPU
+		{1A818995-D86D-4F40-B3B3-88662D684A42}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1A818995-D86D-4F40-B3B3-88662D684A42}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1A818995-D86D-4F40-B3B3-88662D684A42}.Release|ARM32.ActiveCfg = Release|Any CPU
+		{1A818995-D86D-4F40-B3B3-88662D684A42}.Release|ARM32.Build.0 = Release|Any CPU
+		{1A818995-D86D-4F40-B3B3-88662D684A42}.Release|ARM64.ActiveCfg = Release|Any CPU
+		{1A818995-D86D-4F40-B3B3-88662D684A42}.Release|ARM64.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {97473362-1FD2-48B5-AC04-416039FD1D57}
+	EndGlobalSection
+EndGlobal
