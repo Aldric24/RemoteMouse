@@ -149,18 +149,7 @@ namespace RemoteMouse_Server
             _trayIcon.Visible = false;
             Application.Exit();
         }
-        public void SendGoodbye()
-        {
-            try
-            {
-                using var udp = new UdpClient();
-                udp.EnableBroadcast = true;
-                var endpoint = new IPEndPoint(IPAddress.Broadcast, _port);
-                var data = Encoding.UTF8.GetBytes("REMOTEMOUSE_GOODBYE");
-                udp.Send(data, data.Length, endpoint);
-            }
-            catch { }
-        }
+        
         // Clean up if the context is disposed by WinForms
         protected override void Dispose(bool disposing)
         {
