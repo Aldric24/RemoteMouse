@@ -2,6 +2,7 @@
 using Android.Content.PM;
 using Android.OS;
 using AndroidX.Activity;
+using CommunityToolkit.Maui.Views;
 using RemoteMouse.Platforms.Android;
 
 namespace RemoteMouse.Platforms.Android
@@ -12,16 +13,10 @@ namespace RemoteMouse.Platforms.Android
         ConfigChanges.SmallestScreenSize | ConfigChanges.Density)]
     public class MainActivity : MauiAppCompatActivity
     {
-        public static MainActivity? Instance { get; private set; }
-
         protected override void OnCreate(Bundle? savedInstanceState)
         {
             base.OnCreate(savedInstanceState);
-            Instance = this;
             MulticastHelper.AcquireLock();
-
-            // Intercept back press using new Android API
-            OnBackPressedDispatcher.AddCallback(this, new BackPressHandler(this));
         }
 
         protected override void OnDestroy()
@@ -53,15 +48,13 @@ namespace RemoteMouse.Platforms.Android
                 {
                     MainThread.BeginInvokeOnMainThread(async () =>
                     {
-                        bool confirm = await currentPage.DisplayAlert(
-                            "Disconnect",
-                            "Are you sure you want to disconnect?",
-                            "Yes",
-                            "No");
+                        var popup = new Views.DisconnectPopup();
+                        var result = await currentPage.ShowPopupAsync(popup);
 
-                        if (confirm)
+                        if (result is true)
                         {
-                            var tcp = IPlatformApplication.Current?.Services.GetService<Services.TcpMouseService>();
+                            var tcp = IPlatformApplication.Current?.Services
+                                .GetService<Services.TcpMouseService>();
                             tcp?.Disconnect();
                             await navPage.PopAsync();
                         }

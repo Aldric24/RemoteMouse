@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+               xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+               x:Class="RemoteMouse.Views.DisconnectPopup"
+               CanBeDismissedByTappingOutsideOfPopup="False"
+               Color="Transparent">
+
+    <Border
+    BackgroundColor="#1a1a2e"
+    StrokeThickness="0"
+    WidthRequest="300">
+
+        <Border.StrokeShape>
+            <RoundRectangle CornerRadius="20"/>
+        </Border.StrokeShape>
+
+        <VerticalStackLayout
+        Padding="24"
+        Spacing="16">
+
+            <!-- Icon -->
+            <Label
+            Text="⚠️"
+            FontSize="36"
+            HorizontalTextAlignment="Center"/>
+
+            <!-- Title -->
+            <Label
+            Text="Disconnect"
+            FontSize="22"
+            FontAttributes="Bold"
+            TextColor="White"
+            HorizontalTextAlignment="Center"/>
+
+            <!-- Message -->
+            <Label
+            Text="Are you sure you want to disconnect from this device?"
+            FontSize="14"
+            TextColor="#a0a0b0"
+            HorizontalTextAlignment="Center"/>
+
+            <!-- Buttons -->
+            <Grid ColumnDefinitions="*, *" ColumnSpacing="12" Margin="0,8,0,0">
+                <Button
+                Grid.Column="0"
+                Text="Cancel"
+                BackgroundColor="#16213e"
+                TextColor="White"
+                CornerRadius="12"
+                HeightRequest="48"
+                Clicked="OnCancelClicked"/>
+                <Button
+                Grid.Column="1"
+                Text="Disconnect"
+                BackgroundColor="#ef4444"
+                TextColor="White"
+                CornerRadius="12"
+                HeightRequest="48"
+                Clicked="OnDisconnectClicked"/>
+            </Grid>
+
+        </VerticalStackLayout>
+    </Border>
+
+</toolkit:Popup>

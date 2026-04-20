@@ -1,5 +1,7 @@
-﻿using System.Diagnostics;
+﻿using System.ComponentModel.Design;
+using System.Diagnostics;
 using System.Runtime.InteropServices;
+using System.Management;
 
 namespace RemoteMouse_Server
 {
@@ -33,7 +35,7 @@ namespace RemoteMouse_Server
         private static bool _running;
 
         // ── Public API ─────────────────────────────────────────────
-
+        private static DisplayMode display = new DisplayMode();
         public static void Start()
         {
             _running = true;
@@ -72,7 +74,7 @@ namespace RemoteMouse_Server
         /// </summary>
         private static void SmoothLoop()
         {
-            const double targetMs = 1000.0 / 120.0; // 8.33ms per frame
+            double targetMs = 1000.0 / (float)GetDisplayRefreshRate(); // 8.33ms per frame
             var sw = Stopwatch.StartNew();
             double next = 0;
 
@@ -113,7 +115,7 @@ namespace RemoteMouse_Server
                 }
             }
         }
-
+       
         public static void Click(bool rightClick = false)
         {
             var down = rightClick ? MOUSEEVENTF_RIGHTDOWN : MOUSEEVENTF_LEFTDOWN;
@@ -125,6 +127,26 @@ namespace RemoteMouse_Server
         public static void Scroll(int delta)
         {
             mouse_event(MOUSEEVENTF_WHEEL, 0, 0, (uint)(delta * WHEEL_DELTA), IntPtr.Zero);
+        }
+        public static int GetDisplayRefreshRate()
+        {
+            try
+            {
+                var searcher = new ManagementObjectSearcher("SELECT CurrentRefreshRate FROM Win32_VideoController");
+                foreach (var obj in searcher.Get())
+                {
+                    var refreshRate = obj["CurrentRefreshRate"];
+                    if (refreshRate != null && int.TryParse(refreshRate.ToString(), out int rate))
+                    {
+                        return rate;
+                    }
+                }
+            }
+            catch
+            {
+                return 60; // Fallback to 60Hz
+            }
+            return 60;
         }
     }
 }

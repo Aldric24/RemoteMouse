@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFrameworks>net9.0-windows;net8.0-windows;net7.0-windows;net6.0-windows;net48;net472</TargetFrameworks>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <StartupObject>RemoteMouse_Server.Program</StartupObject>
+    <SupportedOSPlatformVersion>7.0</SupportedOSPlatformVersion>
+    <ApplicationIcon>Resources\remotemouse.ico</ApplicationIcon>
+
+    <WindowsSdkPackageVersion>10.0.19041.41</WindowsSdkPackageVersion>
+
+    <!-- Disable nullable warnings for legacy frameworks -->
+    <NoWarn Condition="'$(TargetFramework)' == 'net48' Or '$(TargetFramework)' == 'net472'">$(NoWarn);CS8632;CS8600;CS8601;CS8602;CS8603;CS8604</NoWarn>
+    <!-- Disable implicit usings for legacy frameworks -->
+    <ImplicitUsings Condition="'$(TargetFramework)' == 'net48' Or '$(TargetFramework)' == 'net472'">disable</ImplicitUsings>
+
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\remotemouse.ico" />
+  </ItemGroup>
+
+</Project>

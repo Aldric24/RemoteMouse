@@ -6,13 +6,13 @@
              BackgroundColor="#1a1a2e"
              NavigationPage.HasNavigationBar="False">
 
-    <Grid>
+    <Grid RowDefinitions="*, Auto, Auto">
 
-        <!-- Main touchpad layout -->
-        <Grid RowDefinitions="*, Auto">
+        <!-- Main touchpad area -->
+        <Grid Grid.Row="0" RowDefinitions="*">
 
+            <!-- Touchpad -->
             <Grid
-                Grid.Row="0"
                 x:Name="TouchpadArea"
                 BackgroundColor="#16213e">
                 <Label
@@ -21,102 +21,200 @@
                     TextColor="#3a3a5c"
                     HorizontalTextAlignment="Center"
                     VerticalTextAlignment="Center"/>
-                <!--<Label
-                    x:Name="DebugLabel"
-                    Text="Touch debug"
-                    FontSize="12"
-                    TextColor="Yellow"
-                    VerticalOptions="Start"
-                    HorizontalOptions="Start"
-                    Margin="10"/>-->       
             </Grid>
 
+            <!-- Reconnecting overlay -->
             <Grid
-                Grid.Row="1"
-                ColumnDefinitions="*, *"
-                BackgroundColor="#0f3460"
-                HeightRequest="72">
+                x:Name="ReconnectOverlay"
+                IsVisible="False"
+                BackgroundColor="#CC1a1a2e">
 
-                <Button
-                    Grid.Column="0"
-                    Text="Left Click"
-                    BackgroundColor="Transparent"
-                    TextColor="White"
-                    FontSize="16"
-                    Clicked="OnLeftClickTapped"/>
-
-                <BoxView
-                    Grid.Column="0"
-                    Grid.ColumnSpan="2"
+                <VerticalStackLayout
+                    VerticalOptions="Center"
                     HorizontalOptions="Center"
-                    WidthRequest="1"
-                    BackgroundColor="#1a1a2e"/>
+                    Spacing="24"
+                    Padding="32,0">
 
-                <Button
-                    Grid.Column="1"
-                    Text="Right Click"
-                    BackgroundColor="Transparent"
-                    TextColor="White"
-                    FontSize="16"
-                    Clicked="OnRightClickTapped"/>
+                    <Label
+                        x:Name="ReconnectStatusLabel"
+                        Text="Connection lost..."
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        TextColor="White"
+                        HorizontalTextAlignment="Center"/>
+
+                    <ActivityIndicator
+                        x:Name="ReconnectSpinner"
+                        IsRunning="True"
+                        IsVisible="True"
+                        Color="White"
+                        HeightRequest="48"
+                        WidthRequest="48"/>
+
+                    <VerticalStackLayout
+                        x:Name="ReconnectButtons"
+                        IsVisible="False"
+                        Spacing="12">
+
+                        <Button
+                            x:Name="TryAgainButton"
+                            Text="Try Again"
+                            BackgroundColor="#4f46e5"
+                            TextColor="White"
+                            CornerRadius="12"
+                            Padding="32,12"
+                            Clicked="OnTryAgainClicked"/>
+
+                        <Button
+                            Text="Find New Server"
+                            BackgroundColor="#16213e"
+                            TextColor="White"
+                            CornerRadius="12"
+                            Padding="32,12"
+                            Clicked="OnFindNewServerClicked"/>
+
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
 
             </Grid>
 
         </Grid>
 
-        <!-- Reconnecting overlay — sits on top, hidden by default -->
+        <!-- Compact Horizontal Media Drawer (Water Droplet Style) -->
         <Grid
-            x:Name="ReconnectOverlay"
-            IsVisible="False"
-            BackgroundColor="#CC1a1a2e">
+            Grid.Row="1"
+            x:Name="MediaDrawerContainer"
+            BackgroundColor="Transparent"
+            HeightRequest="50"
+            Padding="0">
 
-            <VerticalStackLayout
-                VerticalOptions="Center"
+            <!-- Droplet-style panel -->
+            <Frame
+                x:Name="MediaDrawerFrame"
+                BackgroundColor="#0f3460"
+                CornerRadius="24"
+                Padding="12"
+                Margin="16,0,16,0"
+                HasShadow="True"
+                VerticalOptions="Start">
+
+                <Grid
+                    ColumnDefinitions="Auto, *, Auto, Auto, Auto, Auto, Auto"
+                    ColumnSpacing="8"
+                    Padding="8,2"
+                    HeightRequest="36">
+
+                    <!-- Toggle Button (Play/Pause) -->
+                    <Button
+                        Grid.Column="0"
+                        x:Name="MediaToggleButton"
+                        Text="⏯"
+                        BackgroundColor="Transparent"
+                        TextColor="#4f46e5"
+                        FontSize="16"
+                        Clicked="OnDrawerToggleClicked"
+                        Padding="0"
+                        CornerRadius="0"/>
+
+                    <!-- Separator -->
+                    <BoxView
+                        Grid.Column="1"
+                        HorizontalOptions="Fill"
+                        WidthRequest="1"
+                        BackgroundColor="#1a3a52"
+                        Margin="4,4"/>
+
+                    <!-- Previous Button -->
+                    <Button
+                        Grid.Column="2"
+                        Text="⏮"
+                        BackgroundColor="Transparent"
+                        TextColor="White"
+                        FontSize="12"
+                        Clicked="OnMediaPreviousClicked"
+                        Padding="0"
+                        CornerRadius="0"/>
+
+                    <!-- Play/Pause Button -->
+                    <Button
+                        Grid.Column="3"
+                        Text="⏯"
+                        BackgroundColor="Transparent"
+                        TextColor="White"
+                        FontSize="12"
+                        Clicked="OnMediaPlayPauseClicked"
+                        Padding="0"
+                        CornerRadius="0"/>
+
+                    <!-- Next Button -->
+                    <Button
+                        Grid.Column="4"
+                        Text="⏭"
+                        BackgroundColor="Transparent"
+                        TextColor="White"
+                        FontSize="12"
+                        Clicked="OnMediaNextClicked"
+                        Padding="0"
+                        CornerRadius="0"/>
+
+                    <!-- Volume Down -->
+                    <Button
+                        Grid.Column="5"
+                        Text="🔊-"
+                        BackgroundColor="Transparent"
+                        TextColor="White"
+                        FontSize="10"
+                        Clicked="OnMediaVolumeDownClicked"
+                        Padding="0"
+                        CornerRadius="0"/>
+
+                    <!-- Volume Up -->
+                    <Button
+                        Grid.Column="6"
+                        Text="🔊+"
+                        BackgroundColor="Transparent"
+                        TextColor="White"
+                        FontSize="10"
+                        Clicked="OnMediaVolumeUpClicked"
+                        Padding="0"
+                        CornerRadius="0"/>
+
+                </Grid>
+
+            </Frame>
+
+        </Grid>
+
+        <!-- Click buttons -->
+        <Grid
+            Grid.Row="2"
+            ColumnDefinitions="*, *"
+            BackgroundColor="#0f3460"
+            HeightRequest="72">
+
+            <Button
+                Grid.Column="0"
+                Text="Left Click"
+                BackgroundColor="Transparent"
+                TextColor="White"
+                FontSize="16"
+                Clicked="OnLeftClickTapped"/>
+
+            <BoxView
+                Grid.Column="0"
+                Grid.ColumnSpan="2"
                 HorizontalOptions="Center"
-                Spacing="24"
-                Padding="32,0">
+                WidthRequest="1"
+                BackgroundColor="#1a1a2e"/>
 
-                <Label
-                    x:Name="ReconnectStatusLabel"
-                    Text="Connection lost..."
-                    FontSize="20"
-                    FontAttributes="Bold"
-                    TextColor="White"
-                    HorizontalTextAlignment="Center"/>
-
-                <ActivityIndicator
-                    x:Name="ReconnectSpinner"
-                    IsRunning="True"
-                    IsVisible="True"
-                    Color="White"
-                    HeightRequest="48"
-                    WidthRequest="48"/>
-
-                <VerticalStackLayout
-                    x:Name="ReconnectButtons"
-                    IsVisible="False"
-                    Spacing="12">
-
-                    <Button
-                        x:Name="TryAgainButton"
-                        Text="Try Again"
-                        BackgroundColor="#4f46e5"
-                        TextColor="White"
-                        CornerRadius="12"
-                        Padding="32,12"
-                        Clicked="OnTryAgainClicked"/>
-
-                    <Button
-                        Text="Find New Server"
-                        BackgroundColor="#16213e"
-                        TextColor="White"
-                        CornerRadius="12"
-                        Padding="32,12"
-                        Clicked="OnFindNewServerClicked"/>
-
-                </VerticalStackLayout>
-
-            </VerticalStackLayout>
+            <Button
+                Grid.Column="1"
+                Text="Right Click"
+                BackgroundColor="Transparent"
+                TextColor="White"
+                FontSize="16"
+                Clicked="OnRightClickTapped"/>
 
         </Grid>
 

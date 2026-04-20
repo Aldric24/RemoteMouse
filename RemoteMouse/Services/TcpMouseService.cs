@@ -60,42 +60,30 @@ private const int RetryDelayMs = 2000;
         /// <summary>
         /// Dedicated send loop — runs on its own thread, drains the queue
         /// as fast as the network allows with no async overhead.
+        /// Sends immediately without rate limiting — limited only by Android touch event rate (~60-120Hz).
         /// </summary>
         private void SendLoop()
         {
-            // 120Hz = one frame every 8.33ms
-            const double targetFrameMs = 1000.0 / 120.0;
-            var stopwatch = System.Diagnostics.Stopwatch.StartNew();
-            double nextFrameTime = 0;
-
             while (_connected)
             {
-                double now = stopwatch.Elapsed.TotalMilliseconds;
-
-                if (now >= nextFrameTime)
+                if (_sendQueue.TryDequeue(out string? command))
                 {
-                    nextFrameTime = now + targetFrameMs;
-
-                    if (_sendQueue.TryDequeue(out string? command))
+                    try
                     {
-                        try
-                        {
-                            var data = Encoding.UTF8.GetBytes(command + "\n");
-                            _stream?.Write(data, 0, data.Length);
-                        }
-                        catch
-                        {
-                            _connected = false;
-                            MainThread.BeginInvokeOnMainThread(() => Disconnected?.Invoke());
-                            break;
-                        }
+                        var data = Encoding.UTF8.GetBytes(command + "\n");
+                        _stream?.Write(data, 0, data.Length);
+                    }
+                    catch
+                    {
+                        _connected = false;
+                        MainThread.BeginInvokeOnMainThread(() => Disconnected?.Invoke());
+                        break;
                     }
                 }
                 else
                 {
-                    // Spin wait for sub-millisecond precision
-                    // Thread.Sleep is too imprecise for 8ms targets
-                    Thread.SpinWait(10);
+                    // Small sleep when queue is empty to prevent busy-spinning
+                    Thread.Sleep(1);
                 }
             }
         }
@@ -127,6 +115,22 @@ private const int RetryDelayMs = 2000;
 
         public void SendScroll(int delta)
             => _sendQueue.Enqueue($"SCROLL {delta}");
+
+        // Media control commands
+        public void SendMediaPlayPause()
+            => _sendQueue.Enqueue("MEDIA PLAY_PAUSE");
+
+        public void SendMediaNext()
+            => _sendQueue.Enqueue("MEDIA NEXT");
+
+        public void SendMediaPrevious()
+            => _sendQueue.Enqueue("MEDIA PREVIOUS");
+
+        public void SendMediaVolumeUp()
+            => _sendQueue.Enqueue("MEDIA VOLUME_UP");
+
+        public void SendMediaVolumeDown()
+            => _sendQueue.Enqueue("MEDIA VOLUME_DOWN");
         public async Task<bool> TryReconnectAsync(Action<int, int> onAttempt)
         {
             if (_lastIp == null) return false;

@@ -74,7 +74,7 @@ namespace RemoteMouse.Services
                         MainThread.BeginInvokeOnMainThread(() =>
                             ServerDiscovered?.Invoke(server));
                     }
-                    else if (message == "REMOTEMOUSE_SERVER_GOODBYE")
+                    else if (message == "REMOTEMOUSE_GOODBYE")
                     {
                         MainThread.BeginInvokeOnMainThread(() =>
                             ServerLost?.Invoke(senderIp));
